@@ -1,0 +1,21 @@
+{
+  "name": "codebase-analyzer",
+  "version": "1.0.0",
+  "description": "A browser-based smart codebase analyzer with language stats, dependency intelligence, quality checks, and folder tree visualization.",
+  "main": "index.html",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node --check app.js"
+  },
+  "keywords": [
+    "codebase-analyzer",
+    "language-detection",
+    "dependency-analysis",
+    "code-quality",
+    "github-project"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {}
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Codebase Analyzer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <aside class="control-panel">
+          <div>
+            <p class="eyebrow">Smart code scan</p>
+            <h1>Codebase Analyzer</h1>
+            <p class="subtext">
+              Detect languages with extensions plus content clues, then count
+              source lines, comments, blanks, and each language share.
+            </p>
+          </div>
+
+          <div class="drop-zone" id="dropZone">
+            <span class="drop-icon" aria-hidden="true">+</span>
+            <span class="drop-title">Drop a folder or choose files</span>
+            <span class="drop-copy">Supports C, C++, Java, Python, JS, TS, HTML, CSS, PHP, Ruby, Go, Rust, Swift, Kotlin, SQL and more.</span>
+            <div class="picker-row">
+              <button id="folderBtn" type="button">Folder</button>
+              <button id="filesBtn" type="button" class="secondary">Files</button>
+            </div>
+            <input id="folderInput" class="hidden-input" type="file" multiple webkitdirectory />
+            <input id="fileInput" class="hidden-input" type="file" multiple />
+          </div>
+
+          <div class="actions">
+            <button id="sampleBtn" type="button">Load sample</button>
+            <button id="clearBtn" type="button" class="secondary">Clear</button>
+          </div>
+
+          <div class="notes">
+            <div>
+              <strong>.h files</strong>
+              <span>Detected as C or C++ using content hints like classes, namespaces, templates and includes.</span>
+            </div>
+            <div>
+              <strong>Private by design</strong>
+              <span>All files are read locally in your browser.</span>
+            </div>
+          </div>
+        </aside>
+
+        <section class="dashboard" aria-live="polite">
+          <div class="topbar">
+            <div>
+              <p class="eyebrow">Dashboard</p>
+              <h2 id="summaryTitle">No files scanned yet</h2>
+            </div>
+            <div class="scan-status" id="scanStatus">Waiting for input</div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric">
+              <span>Total LOC</span>
+              <strong id="totalLines">0</strong>
+            </article>
+            <article class="metric">
+              <span>Code lines</span>
+              <strong id="codeLines">0</strong>
+            </article>
+            <article class="metric">
+              <span>Comment lines</span>
+              <strong id="commentLines">0</strong>
+            </article>
+            <article class="metric">
+              <span>Blank lines</span>
+              <strong id="blankLines">0</strong>
+            </article>
+            <article class="metric">
+              <span>Dependencies</span>
+              <strong id="dependencyCount">0</strong>
+            </article>
+            <article class="metric">
+              <span>Quality alerts</span>
+              <strong id="qualityCount">0</strong>
+            </article>
+          </div>
+
+          <section class="visual-row">
+            <div class="chart-wrap">
+              <canvas id="languageChart" width="280" height="280" aria-label="Language percentage chart"></canvas>
+              <div class="chart-empty" id="chartEmpty">Add files to see language share</div>
+            </div>
+            <div class="language-list" id="languageList"></div>
+          </section>
+
+          <section class="insight-grid">
+            <article class="insight-panel">
+              <div class="section-heading">
+                <h3>Dependency Intelligence</h3>
+                <span id="dependencySummary">0 found</span>
+              </div>
+              <div class="dependency-list" id="dependencyList">
+                <div class="empty-state compact">
+                  <strong>No manifests scanned.</strong>
+                  <span>Add requirements.txt, package.json, or pom.xml.</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="insight-panel">
+              <div class="section-heading">
+                <h3>Code Quality Checker</h3>
+                <span id="qualitySummary">0 alerts</span>
+              </div>
+              <div class="quality-list" id="qualityList">
+                <div class="empty-state compact">
+                  <strong>No warnings yet.</strong>
+                  <span>Large files, refactor warnings, duplicates, and unused dependencies appear here.</span>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section class="tree-section">
+            <div class="section-heading">
+              <h3>Folder Structure</h3>
+              <span id="treeSummary">project/</span>
+            </div>
+            <pre class="tree-output" id="treeOutput">project/</pre>
+          </section>
+
+          <section class="file-section">
+            <div class="section-heading">
+              <h3>Files</h3>
+              <span id="fileCount">0 files</span>
+            </div>
+            <div class="file-table" id="fileTable">
+              <div class="empty-state">
+                <strong>Ready when you are.</strong>
+                <span>Choose a folder, drop code files here, or load the sample dataset.</span>
+              </div>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
